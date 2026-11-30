@@ -32,8 +32,17 @@ impl IcalendarSource for Bls {
         true
     }
 
-    fn styles(_parts: &EventParts) -> Vec<DanceStyle> {
-        vec![DanceStyle::Scandinavian]
+    fn styles(parts: &EventParts) -> Vec<DanceStyle> {
+        let summary_lower = parts.summary.to_lowercase();
+        if summary_lower.contains("korøving")
+            || summary_lower.contains("toraderkurs")
+            || summary_lower.contains("øving trekkspill")
+            || summary_lower.contains("trekkspill (symra)")
+        {
+            Vec::new()
+        } else {
+            vec![DanceStyle::Scandinavian]
+        }
     }
 
     fn location(_parts: &EventParts) -> Result<Option<(String, Option<String>, String)>, Report> {
