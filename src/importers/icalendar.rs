@@ -30,6 +30,7 @@ pub mod kalender;
 pub mod lancastercontra;
 pub mod marburg;
 pub mod oxfolk;
+pub mod revel;
 pub mod skandia;
 pub mod spreefolk;
 pub mod stroud;
@@ -82,7 +83,9 @@ trait IcalendarSource {
     }
 
     /// Applies any further changes to the event after conversion, or returns `None` to skip it.
-    fn fixup(event: event::Event) -> Option<event::Event>;
+    fn fixup(event: event::Event) -> Option<event::Event> {
+        Some(event)
+    }
 
     /// Applies fixes to iCalendar file before parsing.
     fn fix_before_parse(source: String) -> String {
