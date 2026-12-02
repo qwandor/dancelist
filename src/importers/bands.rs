@@ -221,6 +221,7 @@ pub const BANDS: &[&str] = &[
     "Duo Wolff-Moschcau",
     "DuOblique",
     "DURRbanda",
+    "Easily Distracted",
     "Edentia",
     "Eins68",
     "Elba Connection",
