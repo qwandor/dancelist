@@ -15,7 +15,7 @@
 mod types;
 
 use self::types::{Event, EventFormat, EventList, InterestTag};
-use super::{bands::BANDS, lowercase_matches};
+use super::{bands::BANDS, callers::CALLERS, lowercase_matches};
 use crate::model::{
     dancestyle::DanceStyle,
     event::{self, EventTime},
@@ -262,6 +262,9 @@ fn convert(event: &Event, default_style: DanceStyle) -> Result<Option<event::Eve
     );
     bands.sort();
     bands.dedup();
+    let mut callers = lowercase_matches(CALLERS, &description_lower, &name_lower);
+    callers.sort();
+    callers.dedup();
 
     if name_lower.contains("warsztatów")
         || name_lower.contains("warsztaty")
@@ -314,7 +317,7 @@ fn convert(event: &Event, default_style: DanceStyle) -> Result<Option<event::Eve
         workshop,
         social,
         bands,
-        callers: vec![],
+        callers,
         price: format_price(event),
         organisation: event.published_by_name.as_deref().map(fix_organisation),
         cancelled: false,
