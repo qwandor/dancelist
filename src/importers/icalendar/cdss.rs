@@ -545,6 +545,12 @@ fn apply_fixes(event: &mut Event) {
         "Contra Dance" if event.city == "Carrollton" && event.state.as_deref() == Some("TX") => {
             event.links.insert(0, "https://www.nttds.org/".to_string());
         }
+        "Pikes Peak Contra Dance in Colorado Springs" => {
+            event.name = "Pikes Peak Contra Dance".to_string();
+            event
+                .links
+                .insert(0, "https://www.pptdcontra.com/".to_string());
+        }
         "Contra Dance" | "Colorado Springs Contra Dance" if event.city == "Colorado Springs" => {
             event
                 .links
