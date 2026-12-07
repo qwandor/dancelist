@@ -20,6 +20,7 @@ use chrono::NaiveDate;
 use eyre::Report;
 use log::warn;
 use regex::Regex;
+use std::sync::LazyLock;
 
 const STATES: [&str; 50] = [
     "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS",
@@ -51,10 +52,9 @@ pub async fn import_events() -> Result<Events, Report> {
 }
 
 fn convert(event: &Event) -> Result<Option<event::Event>, Report> {
-    let name = Regex::new(r"(( at|:) [a-zA-Z ]+| \([a-zA-Z ]+\))$")
-        .unwrap()
-        .replace(&event.name, "")
-        .into_owned();
+    static NAME_REGEX: LazyLock<Regex> =
+        LazyLock::new(|| Regex::new(r"(( at|:) [a-zA-Z ]+| \([a-zA-Z ]+\))$").unwrap());
+    let name = NAME_REGEX.replace(&event.name, "").into_owned();
 
     let city;
     let state;
@@ -113,12 +113,12 @@ fn convert(event: &Event) -> Result<Option<event::Event>, Report> {
         end_date,
     };
 
-    let initial_the = Regex::new(r"^the ").unwrap();
+    static INITIAL_THE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^the ").unwrap());
     let bands = event
         .bands
         .iter()
         .map(|band| {
-            initial_the
+            INITIAL_THE
                 .replace(band, "The ")
                 .trim()
                 .replace("The Dead Sea Squirrels", "Dead Sea Squirrels")

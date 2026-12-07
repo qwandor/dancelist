@@ -16,6 +16,7 @@ use super::{EventParts, IcalendarSource};
 use crate::model::{dancestyle::DanceStyle, event::Event};
 use eyre::Report;
 use regex::Regex;
+use std::sync::LazyLock;
 
 pub struct Stroud;
 
@@ -52,8 +53,9 @@ impl IcalendarSource for Stroud {
     }
 
     fn fixup(mut event: Event) -> Option<Event> {
-        let organisation_regex = Regex::new(r"presented by (.+) Â£").unwrap();
-        if let Some(capture) = organisation_regex.captures(&event.name) {
+        static ORGANISATION_REGEX: LazyLock<Regex> =
+            LazyLock::new(|| Regex::new(r"presented by (.+) Â£").unwrap());
+        if let Some(capture) = ORGANISATION_REGEX.captures(&event.name) {
             event.organisation = Some(
                 capture
                     .get(1)

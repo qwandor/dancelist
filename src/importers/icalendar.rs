@@ -56,6 +56,7 @@ use rrule::RRule;
 use std::{
     cmp::{max, min},
     collections::HashMap,
+    sync::LazyLock,
 };
 
 const MAX_FUTURE_RECURRENCES: TimeDelta = TimeDelta::days(365);
@@ -152,16 +153,18 @@ fn convert<S: IcalendarSource>(parts: EventParts) -> Result<Option<event::Event>
 
 /// Figure out price from description.
 fn get_price(description: &str) -> Result<Option<String>, Report> {
-    let price_regexes = [
-        ("$", Regex::new(r"\$([0-9]+)(?:-([0-9]+))?").unwrap()),
-        ("£", Regex::new(r"£([0-9]+)(?:-([0-9]+))?").unwrap()),
-        ("€", Regex::new(r"€([0-9]+)(?:-([0-9]+))?").unwrap()),
-        ("€", Regex::new(r"€ ([0-9]+)(?:-([0-9]+))?").unwrap()),
-        ("€", Regex::new(r"([0-9]+) €").unwrap()),
-        ("€", Regex::new(r"([0-9]+) Euro").unwrap()),
-        ("NOK", Regex::new(r"[kK]r.? ([0-9]+)").unwrap()),
-    ];
-    for (currency, regex) in price_regexes {
+    static PRICE_REGEXES: LazyLock<Vec<(&str, Regex)>> = LazyLock::new(|| {
+        vec![
+            ("$", Regex::new(r"\$([0-9]+)(?:-([0-9]+))?").unwrap()),
+            ("£", Regex::new(r"£([0-9]+)(?:-([0-9]+))?").unwrap()),
+            ("€", Regex::new(r"€([0-9]+)(?:-([0-9]+))?").unwrap()),
+            ("€", Regex::new(r"€ ([0-9]+)(?:-([0-9]+))?").unwrap()),
+            ("€", Regex::new(r"([0-9]+) €").unwrap()),
+            ("€", Regex::new(r"([0-9]+) Euro").unwrap()),
+            ("NOK", Regex::new(r"[kK]r.? ([0-9]+)").unwrap()),
+        ]
+    });
+    for (currency, regex) in PRICE_REGEXES.iter() {
         let mut min_price = u32::MAX;
         let mut max_price = u32::MIN;
         for capture in regex.captures_iter(description) {
@@ -182,13 +185,13 @@ fn get_price(description: &str) -> Result<Option<String>, Report> {
         if min_price == u32::MAX {
             continue;
         } else if min_price == max_price {
-            if currency == "NOK" {
+            if *currency == "NOK" {
                 return Ok(Some(format!("{min_price} {currency}")));
             } else {
                 return Ok(Some(format!("{currency}{min_price}")));
             }
         } else {
-            if currency == "NOK" {
+            if *currency == "NOK" {
                 return Ok(Some(format!("{min_price}-{max_price} {currency}")));
             } else {
                 return Ok(Some(format!("{currency}{min_price}-{currency}{max_price}")));
