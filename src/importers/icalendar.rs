@@ -80,7 +80,19 @@ trait IcalendarSource {
 
     /// Returns links for the event.
     fn links(parts: &EventParts) -> Vec<String> {
-        parts.url.clone().into_iter().collect()
+        static FACEBOOK_LINK_REGEX: LazyLock<Regex> =
+            LazyLock::new(|| Regex::new("https://www.facebook.com/events/[0-9]+").unwrap());
+
+        parts
+            .url
+            .clone()
+            .into_iter()
+            .chain(
+                FACEBOOK_LINK_REGEX
+                    .find_iter(&parts.description)
+                    .map(|m| format!("{}/", m.as_str())),
+            )
+            .collect()
     }
 
     /// Applies any further changes to the event after conversion, or returns `None` to skip it.
