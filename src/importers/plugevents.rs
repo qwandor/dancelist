@@ -159,6 +159,7 @@ fn convert(event: &Event, default_style: DanceStyle) -> Result<Option<event::Eve
             | InterestTag::SalsaDance
             | InterestTag::Saxophone
             | InterestTag::Session
+            | InterestTag::SilkPill
             | InterestTag::Singing
             | InterestTag::Spirituality
             | InterestTag::StringInstruments

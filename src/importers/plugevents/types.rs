@@ -179,6 +179,8 @@ pub enum InterestTag {
     SalsaDance,
     Saxophone,
     Session,
+    #[serde(rename = "Silk Pill")]
+    SilkPill,
     Singing,
     #[serde(rename = "Social Dance")]
     SocialDance,
