@@ -868,7 +868,11 @@ fn apply_fixes(event: &mut Event) {
                 .links
                 .insert(0, "https://bfms.org/gentleEnglish.php".to_string());
         }
-        "Goshen, IN Contra Dance" | "Goshen Community Contra Dance" => {
+        "Goshen, IN Contra Dance"
+        | "Goshen Community Contra Dance"
+        | "Contra dance with live music and caller"
+            if event.city == "Goshen" =>
+        {
             event.name = "Goshen Community Contra Dance".to_string();
             event.links.insert(0, "https://godancing.org/".to_string());
             if event.price.as_deref() == Some("$3-$18") {
