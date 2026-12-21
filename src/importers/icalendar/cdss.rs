@@ -1100,6 +1100,14 @@ fn apply_fixes(event: &mut Event) {
                 "https://www.cincinnaticontradance.org/dance-schedule".to_string(),
             );
         }
+        "Nelson (NH) Monday Night Contra Dance" => {
+            event.name = "Nelson Monday Night Contra Dance".to_string();
+            event.links.insert(
+                0,
+                "https://www.monadnockfolk.org/contra-dances/the-nelson-monday-night-dance/"
+                    .to_string(),
+            );
+        }
         "Monday Contra Dance" if event.city == "Nelson" => {
             event.links.insert(
                 0,
@@ -1223,6 +1231,14 @@ fn apply_fixes(event: &mut Event) {
         "Fourth Friday Contra Dance in Phoenix" => {
             event.name = "Fourth Friday Contra Dance".to_string();
             event.links.insert(0, "https://phxtmd.org/".to_string());
+        }
+        "Peterborough (NH) Contra Dance" => {
+            event.name = "Peterborough Contra Dance".to_string();
+            event.links.insert(
+                0,
+                "https://www.monadnockfolk.org/contra-dances/peterborough-contra-dance/"
+                    .to_string(),
+            );
         }
         "Phoenix 4th Friday Contra Dance" => {
             event.links.insert(0, "https://phxtmd.org/".to_string());
