@@ -232,6 +232,7 @@ fn convert(event: &Event) -> Vec<event::Event> {
         "Forest" => "Brussels",
         "Gand" => "Gent",
         "Grandvoir" => "Neufchâteau",
+        "Herent" => "Leuven",
         "Heverlee" => "Leuven",
         "Hombeek" => "Mechelen",
         "Itter" => "Ittre",
