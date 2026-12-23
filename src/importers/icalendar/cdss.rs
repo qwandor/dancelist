@@ -749,6 +749,9 @@ fn apply_fixes(event: &mut Event) {
                 .links
                 .insert(0, "https://www.childgrove.org/".to_string());
         }
+        "Houston Contra Dance" => {
+            event.links.insert(0, "https://hatds.org/".to_string());
+        }
         "Contra Dancing in Houston, TX" => {
             event.name = "Contra Dance".to_string();
             event.links.insert(0, "https://hatds.org/".to_string());
@@ -1313,6 +1316,12 @@ fn apply_fixes(event: &mut Event) {
             event
                 .links
                 .insert(0, "https://tadamsva.org/dances/".to_string());
+        }
+        "Rivanna Contra Dance (near Charlottesville, VA)" => {
+            event.name = "Rivanna Contra Dance".to_string();
+            event
+                .links
+                .insert(0, "https://rivannacontra.org/".to_string());
         }
         "Roseville CA First Sunday English Country Dance" => {
             event.name = "Roseville English Country Dance".to_string();
