@@ -167,6 +167,7 @@ pub enum InterestTag {
     Mandolin,
     Melodica,
     Middeleeuwen,
+    Milonga,
     Music,
     NeoTrad,
     Outdoor,

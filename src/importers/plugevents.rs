@@ -150,6 +150,7 @@ fn convert(event: &Event, default_style: DanceStyle) -> Result<Option<event::Eve
             | InterestTag::Mandolin
             | InterestTag::Melodica
             | InterestTag::Middeleeuwen
+            | InterestTag::Milonga
             | InterestTag::Music
             | InterestTag::NeoTrad
             | InterestTag::Outdoor
