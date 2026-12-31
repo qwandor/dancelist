@@ -587,6 +587,7 @@ pub const BANDS: &[&str] = &[
     "Strings on Wings",
     "Stromlosplus",
     "Sture und Sigmar",
+    "Sugar on the Roof",
     "Sumagist",
     "Sunbird",
     "Supertrad",
