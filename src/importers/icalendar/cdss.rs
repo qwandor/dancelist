@@ -370,7 +370,7 @@ fn apply_fixes(event: &mut Event) {
                 "https://louisianacontrasandsquares.com/events.html".to_string(),
             );
         }
-        "St. Alban's Contra Dance in Baton Rouge" => {
+        "St. Alban's Contra Dance" | "St. Alban's Contra Dance in Baton Rouge" => {
             event.name = "St. Alban's Contra Dance".to_string();
             event.links.insert(
                 0,
